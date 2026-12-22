@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>Mochi Match! - Sweet Puzzle Adventure</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme.css">
+
+    <link rel="icon" href="assets/icons/mochi-logo.svg" />
+</head>
+
+<body>
+    <div class="bg-decor" aria-hidden="true">
+        <svg class="bg-float" style="top:6%;left:5%;width:42px;animation-delay:0s" viewBox="0 0 24 24">
+            <path fill="#FF8FAF"
+                d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z" />
+        </svg>
+        <svg class="bg-float" style="top:18%;right:8%;width:36px;animation-delay:1.5s" viewBox="0 0 24 24">
+            <path fill="#DCC8FF"
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <svg class="bg-float" style="bottom:14%;left:10%;width:32px;animation-delay:2.8s" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" fill="#FFF1C9" />
+        </svg>
+        <svg class="bg-float" style="bottom:20%;right:6%;width:44px;animation-delay:3.6s" viewBox="0 0 24 24">
+            <path fill="#C8EACB"
+                d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z" />
+        </svg>
+    </div>
+
+    <div id="app">
+        <!-- ==================== 1. LOADING SCREEN ==================== -->
+        <section id="screen-loading" class="screen active">
+            <div id="loading-mascot" class="mascot-avatar" style="width:128px;height:128px;"></div>
+            <div class="logo-title">Mochi Match!</div>
+            <div class="logo-sub">Sweet Puzzle Adventure</div>
+            <div class="loading-bar-wrap">
+                <div id="loading-bar" class="loading-bar-fill"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. MAIN MENU ==================== -->
+        <section id="screen-menu" class="screen">
+            <div class="top-bar">
+                <div class="currency-group">
+                    <span class="pill"><img src="assets/coins.svg" width="24" height="24" /> <span
+                            class="val-coins">0</span></span>
+                    <span class="pill">💎 <span class="val-gems">0</span></span>
+                    <span class="pill">⭐ <span class="val-stars">0</span></span>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-white btn-icon" onclick="UI.openScreen('profile')" title="Profile"
+                        aria-label="Profile">👤</button>
+                    <button class="btn btn-white btn-icon" onclick="UI.openScreen('settings')" title="Settings"
+                        aria-label="Settings">⚙</button>
+                </div>
+            </div>
+
+            <div class="card menu-hero">
+                <div class="logo-title" style="font-size:clamp(2rem,6vw,3rem);">Mochi Match!</div>
+                <div class="mascot-row">
+                    <div id="menu-mascot" class="mascot-avatar" onclick="UI.pokeMascot()"></div>
+                    <div id="menu-speech" class="speech-bubble">Welcome back, sweetie! Ready to match some squishy
+                        mochi?</div>
+                </div>
+                <button class="btn" style="font-size:1.25rem;padding:14px 36px;" onclick="UI.startCampaignContinue()">▶
+                    Play Level <span id="menu-next-lvl">1</span></button>
+            </div>
+
+            <div class="menu-grid">
+                <div class="mode-card" onclick="UI.openScreen('chapters')">
+                    <div class="mode-emoji">🗺</div>
+                    <div class="mode-name">Classic Campaign</div>
+                    <div class="mode-desc">1,000 levels • 20 chapters</div>
+                </div>
+                <div class="mode-card" onclick="UI.startDailyChallenge()">
+                    <div class="mode-emoji">📅</div>
+                    <div class="mode-name">Daily Challenge</div>
+                    <div class="mode-desc" id="menu-daily-desc">Today's sweet puzzle</div>
+                </div>
+                <div class="mode-card" onclick="UI.startMode('endless')">
+                    <div class="mode-emoji">♾</div>
+                    <div class="mode-name">Endless Mode</div>
+                    <div class="mode-desc">Best: <span id="menu-endless-best">0</span></div>
+                </div>
+                <div class="mode-card" onclick="UI.startMode('timeattack')">
+                    <div class="mode-emoji">⏱</div>
+                    <div class="mode-name">Time Attack</div>
+                    <div class="mode-desc">90s + combo time bonus</div>
+                </div>
+                <div class="mode-card" onclick="UI.startMode('challenge')">
+                    <div class="mode-emoji">🔥</div>
+                    <div class="mode-name">Challenge Mode</div>
+                    <div class="mode-desc">Tight moves, huge rewards</div>
+                </div>
+            </div>
+
+            <div class="nav-dock">
+                <button class="btn btn-lavender btn-sm" onclick="UI.openScreen('collection')">🍡 Collection</button>
+                <button class="btn btn-cream btn-sm" onclick="UI.openScreen('shop')">🛍 Shop</button>
+                <button class="btn btn-mint btn-sm" onclick="UI.openScreen('rewards')">🎁 Daily</button>
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('achievements')">🏆 Badges</button>
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('stats')">📊 Stats</button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. CHAPTER SELECTION ==================== -->
+        <section id="screen-chapters" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">🗺 Chapters (20)</h2>
+                <span class="pill">⭐ <span class="val-stars">0</span></span>
+            </div>
+            <div id="chapters-grid" class="grid-chapters scroll-area"></div>
+        </section>
+
+        <!-- ==================== 4. LEVEL SELECTION ==================== -->
+        <section id="screen-levels" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('chapters')">← Chapters</button>
+                <h2 class="page-title" id="levels-title">Chapter 1</h2>
+                <span class="pill"><img src="assets/coins.svg" width="24" height="24" /> <span
+                        class="val-coins">0</span></span>
+            </div>
+            <div id="levels-grid" class="grid-levels scroll-area card"></div>
+        </section>
+
+        <!-- ==================== 5. GAMEPLAY SCREEN ==================== -->
+        <section id="screen-game" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openPause()">⏸ Pause</button>
+                <div class="pill" id="hud-mode-label">Level 1</div>
+                <div class="currency-group">
+                    <span class="pill"><img src="assets/coins.svg" width="24" height="24" /> <span
+                            class="val-coins">0</span></span>
+                </div>
+            </div>
+
+            <div class="game-layout">
+                <aside class="card hud-panel">
+                    <div class="hud-stats">
+                        <div class="hud-stat">
+                            <div class="hud-stat-label">Score</div>
+                            <div class="hud-stat-val" id="hud-score">0</div>
+                        </div>
+                        <div class="hud-stat">
+                            <div class="hud-stat-label">Target</div>
+                            <div class="hud-stat-val" id="hud-target">1000</div>
+                        </div>
+                        <div class="hud-stat">
+                            <div class="hud-stat-label" id="hud-limit-label">Moves</div>
+                            <div class="hud-stat-val" id="hud-limit">20</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div id="hud-progress" class="progress-fill"></div>
+                    </div>
+
+                    <div>
+                        <div
+                            style="font-size:0.75rem;font-weight:800;color:var(--text-soft);margin-bottom:5px;text-transform:uppercase;">
+                            Objectives</div>
+                        <div id="hud-objectives" class="objectives-list"></div>
+                    </div>
+
+                    <div style="display:flex;align-items:center;gap:10px;padding-top:4px;">
+                        <div id="game-mascot" class="mascot-avatar" style="width:62px;height:62px;flex-shrink:0;"
+                            onclick="UI.pokeGameMascot()"></div>
+                        <div id="game-speech" class="speech-bubble" style="font-size:0.8rem;padding:8px 11px;">Let's
+                            make sweet combos!</div>
+                    </div>
+                </aside>
+
+                <div>
+                    <div class="board-container">
+                        <div id="board" role="grid" aria-label="Mochi Match 8x8 puzzle board"></div>
+                        <div id="fx-layer"></div>
+                    </div>
+                    <div id="boosters-bar" class="boosters-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. COLLECTION ==================== -->
+        <section id="screen-collection" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">🍡 Mochi Collection</h2>
+                <span class="pill"><img src="assets/coins.svg" width="24" height="24" /> <span
+                        class="val-coins">0</span></span>
+            </div>
+            <div id="collection-grid" class="item-grid scroll-area"></div>
+        </section>
+
+        <!-- ==================== 7. SHOP ==================== -->
+        <section id="screen-shop" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">🛍 Sweet Shop</h2>
+                <div class="currency-group">
+                    <span class="pill"><img src="assets/coins.svg" width="24" height="24" /> <span
+                            class="val-coins">0</span></span>
+                    <span class="pill">💎 <span class="val-gems">0</span></span>
+                </div>
+            </div>
+            <div class="tabs">
+                <button class="btn btn-sm" onclick="UI.renderShop('boosters')">Boosters</button>
+                <button class="btn btn-lavender btn-sm" onclick="UI.renderShop('mascots')">Mascots</button>
+                <button class="btn btn-mint btn-sm" onclick="UI.renderShop('themes')">Themes</button>
+            </div>
+            <div id="shop-grid" class="item-grid scroll-area"></div>
+        </section>
+
+        <!-- ==================== 8. ACHIEVEMENTS ==================== -->
+        <section id="screen-achievements" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">🏆 Achievements</h2>
+                <span class="pill" id="ach-count">0/10</span>
+            </div>
+            <div id="achievements-grid" class="item-grid scroll-area"></div>
+        </section>
+
+        <!-- ==================== 9. STATISTICS ==================== -->
+        <section id="screen-stats" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">📊 Statistics</h2>
+                <span></span>
+            </div>
+            <div id="stats-grid" class="stat-grid scroll-area"></div>
+        </section>
+
+        <!-- ==================== 10. DAILY REWARDS ==================== -->
+        <section id="screen-rewards" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">🎁 7-Day Rewards</h2>
+                <span class="pill">Streak: <span id="reward-streak">0</span>d</span>
+            </div>
+            <div class="card">
+                <p style="margin:0 0 14px;color:var(--text-soft);font-weight:700;">Log in every day for sweet coins,
+                    gems, and boosters!</p>
+                <div id="rewards-grid" class="calendar-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 11. SETTINGS ==================== -->
+        <section id="screen-settings" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">⚙ Settings</h2>
+                <span></span>
+            </div>
+            <div class="card"
+                style="display:flex;flex-direction:column;gap:12px;max-width:480px;width:100%;margin:0 auto;">
+                <div class="toggle-row">
+                    <span style="font-weight:800;">🔊 Sound Effects (SFX)</span>
+                    <button id="toggle-sfx" class="btn btn-sm btn-mint" onclick="UI.toggleSetting('sfx')">ON</button>
+                </div>
+                <div class="toggle-row">
+                    <span style="font-weight:800;">🎵 Soft Music Chimes</span>
+                    <button id="toggle-music" class="btn btn-sm btn-white"
+                        onclick="UI.toggleSetting('music')">OFF</button>
+                </div>
+                <div class="toggle-row">
+                    <span style="font-weight:800;">✨ Reduced Motion</span>
+                    <button id="toggle-motion" class="btn btn-sm btn-white"
+                        onclick="UI.toggleSetting('reducedMotion')">OFF</button>
+                </div>
+                <div class="toggle-row">
+                    <span style="font-weight:800;color:#C92A4F;">🗑 Reset All Progress</span>
+                    <button class="btn btn-sm" onclick="UI.confirmReset()">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 12. PROFILE ==================== -->
+        <section id="screen-profile" class="screen">
+            <div class="top-bar">
+                <button class="btn btn-white btn-sm" onclick="UI.openScreen('menu')">← Menu</button>
+                <h2 class="page-title">👤 Player Profile</h2>
+                <span></span>
+            </div>
+            <div class="card"
+                style="display:flex;flex-direction:column;align-items:center;gap:12px;max-width:440px;width:100%;margin:0 auto;">
+                <div id="profile-mascot" class="mascot-avatar" style="width:110px;height:110px;"></div>
+                <div style="width:100%;">
+                    <label style="font-size:0.82rem;font-weight:800;color:var(--text-soft);">Display Name</label>
+                    <input id="profile-name-input" type="text" maxlength="18" placeholder="Mochi Lover" />
+                </div>
+                <button class="btn btn-mint" onclick="UI.saveProfileName()">Save Name</button>
+                <div class="currency-group" style="margin-top:6px;">
+                    <span class="pill">⭐ <span class="val-stars">0</span> Stars</span>
+                    <span class="pill">🏅 <span id="profile-levels">0</span> Cleared</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="modal-victory" class="modal-backdrop">
+        <div class="modal-card">
+            <div id="vic-mascot" class="mascot-avatar"></div>
+            <h2 style="color:var(--strawberry-dark);font-size:1.8rem;">Sweet Victory!</h2>
+            <div id="vic-stars" class="stars-display">★★★</div>
+            <div id="vic-summary" style="font-weight:700;color:var(--text-soft);">Score: 0</div>
+            <div id="vic-rewards" class="currency-group"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <button class="btn btn-white btn-sm" onclick="UI.closeModals();UI.openScreen('menu')">Menu</button>
+                <button id="vic-next-btn" class="btn" onclick="UI.nextLevel()">Next Level →</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-defeat" class="modal-backdrop">
+        <div class="modal-card">
+            <div id="def-mascot" class="mascot-avatar"></div>
+            <h2 style="color:#8E657A;font-size:1.7rem;">Out of Moves!</h2>
+            <div id="def-summary" style="font-weight:700;color:var(--text-soft);">So close! Try again?</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <button class="btn btn-white btn-sm" onclick="UI.closeModals();UI.openScreen('menu')">Menu</button>
+                <button class="btn" onclick="UI.retryLevel()">↻ Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-pause" class="modal-backdrop">
+        <div class="modal-card">
+            <h2 style="color:var(--strawberry-dark);">Paused</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+                <button class="btn" onclick="UI.resumeGame()">▶ Resume</button>
+                <button class="btn btn-lavender" onclick="UI.retryLevel()">↻ Restart</button>
+                <button class="btn btn-white" onclick="UI.quitToMenu()">🏠 Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-confirm" class="modal-backdrop">
+        <div class="modal-card">
+            <h3 id="confirm-title" style="color:var(--strawberry-dark);">Are you sure?</h3>
+            <p id="confirm-msg" style="margin:0;color:var(--text-soft);font-weight:700;"></p>
+            <div style="display:flex;gap:10px;">
+                <button class="btn btn-white btn-sm" onclick="UI.closeModals()">Cancel</button>
+                <button id="confirm-yes" class="btn btn-sm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-wrap" class="toast-wrap"></div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
