@@ -1,0 +1,5 @@
+ @media (min-width: 780px) {
+      .game-layout {
+        grid-template-columns: 240px 1fr;
+      }
+    }

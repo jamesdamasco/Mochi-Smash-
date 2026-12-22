@@ -1,0 +1,45 @@
+:root {
+      --cotton-pink: #FFE4EF;
+      --mochi-pink: #FFB6D0;
+      --soft-pink: #FFF0F5;
+      --strawberry: #FF8FAF;
+      --strawberry-dark: #E8678C;
+      --lavender: #DCC8FF;
+      --lavender-dark: #A986E8;
+      --cream: #FFF1C9;
+      --cream-dark: #F2CE74;
+      --mint: #C8EACB;
+      --mint-dark: #7DC688;
+      --white: #FFFFFF;
+      --text-main: #5D3B4D;
+      --text-soft: #8E657A;
+      --shadow-pink: rgba(232, 103, 140, 0.25);
+      --shadow-soft: rgba(93, 59, 77, 0.12);
+      --bg-grad-1: #FFE4EF;
+      --bg-grad-2: #FFF5F8;
+      --bg-grad-3: #F2E8FF;
+      --font-display: 'Fredoka', 'Nunito', 'Rounded Mplus 1c', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', 'Fredoka', system-ui, -apple-system, sans-serif;
+    }
+
+    body.theme-lavender {
+      --bg-grad-1: #E9DCFF;
+      --bg-grad-2: #F7F2FF;
+      --bg-grad-3: #FFE4EF;
+    }
+    body.theme-matcha {
+      --bg-grad-1: #D9F5DC;
+      --bg-grad-2: #F2FFF3;
+      --bg-grad-3: #FFF6D6;
+    }
+    body.theme-bakery {
+      --bg-grad-1: #FFF1C9;
+      --bg-grad-2: #FFF9EB;
+      --bg-grad-3: #FFE4EF;
+    }
+
+    body.reduced-motion * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
