@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img"
+    aria-label="Mochi Match! App Icon">
+    <defs>
+
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFE4EF" />
+            <stop offset="50%" stop-color="#FFB6D0" />
+            <stop offset="100%" stop-color="#FF8FAF" />
+        </linearGradient>
+
+
+        <radialGradient id="mochiGrad" cx="40%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="55%" stop-color="#FFF0F5" />
+            <stop offset="100%" stop-color="#FFB6D0" />
+        </radialGradient>
+
+
+        <linearGradient id="shineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+        </linearGradient>
+
+
+        <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#D65C82" flood-opacity="0.3" />
+        </filter>
+    </defs>
+
+
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bgGrad)" stroke="#FFFFFF" stroke-width="6" />
+
+
+    <path d="M 56 20 H 200 C 224 20 236 36 236 58 V 88 C 180 62 76 62 20 88 V 58 C 20 36 32 20 56 20 Z"
+        fill="url(#shineGrad)" />
+
+
+    <circle cx="48" cy="54" r="6" fill="#FFF1C9" opacity="0.9" />
+    <circle cx="206" cy="196" r="7" fill="#C8EACB" opacity="0.9" />
+    <circle cx="44" cy="186" r="5" fill="#DCC8FF" opacity="0.95" />
+
+
+    <path d="M 200 44 L 203 55 L 214 58 L 203 61 L 200 72 L 197 61 L 186 58 L 197 55 Z" fill="#FFFFFF" />
+    <path d="M 54 114 L 56 121 L 63 123 L 56 125 L 54 132 L 52 125 L 45 123 L 52 121 Z" fill="#FFF1C9" />
+
+
+    <ellipse cx="128" cy="192" rx="68" ry="14" fill="#D65C82" opacity="0.22" />
+
+
+    <g filter="url(#softShadow)">
+
+        <path d="M 60 156
+             C 56 112, 82 78, 128 78
+             C 174 78, 200 112, 196 156
+             C 193 182, 168 192, 128 192
+             C 88 192, 63 182, 60 156 Z" fill="url(#mochiGrad)" stroke="#FFFFFF" stroke-width="5" />
+
+
+        <g transform="translate(128, 76)">
+            <path d="M -2 -2 C -14 -18, -28 -10, -20 4 C -10 2, -4 4, 0 6 C 4 4, 10 2, 20 4 C 28 -10, 14 -18, 2 -2 Z"
+                fill="#8EDB9D" stroke="#5FB972" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="0" cy="-2" r="5" fill="#FF8FAF" />
+        </g>
+
+
+        <ellipse cx="96" cy="112" rx="18" ry="9" transform="rotate(-24 96 112)" fill="#FFFFFF" opacity="0.85" />
+        <circle cx="79" cy="126" r="4" fill="#FFFFFF" opacity="0.75" />
+
+
+        <ellipse cx="86" cy="150" rx="14" ry="8" fill="#FF8FAF" opacity="0.55" />
+        <ellipse cx="170" cy="150" rx="14" ry="8" fill="#FF8FAF" opacity="0.55" />
+
+
+        <g fill="#5C3A47">
+            <circle cx="101" cy="136" r="8.5" />
+            <circle cx="155" cy="136" r="8.5" />
+        </g>
+
+        <g fill="#FFFFFF">
+            <circle cx="98" cy="133" r="3" />
+            <circle cx="104" cy="139" r="1.4" />
+            <circle cx="152" cy="133" r="3" />
+            <circle cx="158" cy="139" r="1.4" />
+        </g>
+
+
+        <path d="M 116 146 Q 122 154 128 147 Q 134 154 140 146" fill="none" stroke="#5C3A47" stroke-width="4"
+            stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+</svg>
